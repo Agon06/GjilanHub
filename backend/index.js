@@ -128,6 +128,12 @@ const reportSchema = new mongoose.Schema(
     reason: String,
     status: { type: String, default: 'open' },
     reporterEmail: String,
+    reporterKey: String,
+    reporterSource: {
+      type: String,
+      enum: ['user', 'ip'],
+      default: 'ip',
+    },
   },
   { timestamps: true },
 )
@@ -489,6 +495,7 @@ const doesAlertMatchPost = (alert, post) => {
 }
 
 const authRateLimitStore = new Map()
+const reportRateLimitStore = new Map()
 
 const getClientIp = (req) =>
   String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip || 'unknown')
@@ -515,6 +522,33 @@ const authRateLimit = (action) => (req, res, next) => {
   entry.count += 1
   authRateLimitStore.set(key, entry)
   next()
+}
+
+const reportRequestWindowMs = 60 * 60 * 1000
+const maxReportsPerWindow = 5
+
+const reportRateLimit = (reporterKey) => {
+  if (!reporterKey) return false
+
+  const key = `report:${reporterKey}`
+  const now = Date.now()
+  const entry = reportRateLimitStore.get(key)
+
+  if (!entry || entry.expiresAt <= now) {
+    reportRateLimitStore.set(key, {
+      count: 1,
+      expiresAt: now + reportRequestWindowMs,
+    })
+    return false
+  }
+
+  if (entry.count >= maxReportsPerWindow) {
+    return true
+  }
+
+  entry.count += 1
+  reportRateLimitStore.set(key, entry)
+  return false
 }
 
 const getTokenFromRequest = (req) => {
@@ -712,6 +746,8 @@ const OPEN_METEO_URL =
   'https://api.open-meteo.com/v1/forecast?latitude=42.46045&longitude=21.46986&current=temperature_2m,weathercode,wind_speed_10m,relative_humidity_2m&hourly=temperature_2m,weathercode&daily=temperature_2m_max,temperature_2m_min,weathercode&forecast_days=7&timezone=auto'
 
 const NEWS_URL = 'https://gjilan.rks-gov.net/lajmet/'
+const NEWS_FETCH_TIMEOUT_MS = 12000
+const newsCachePath = path.join(__dirname, 'news-cache.json')
 const AD_PACKAGE_TARGETS = {
   mujore: 5,
   gjashtemujore: 10,
@@ -724,8 +760,44 @@ const stripTags = (value) => value.replace(/<[^>]*>/g, ' ')
 
 const normalizeSpaces = (value) => value.replace(/\s+/g, ' ').trim()
 
+const defaultNews = [
+  {
+    title: 'Sadiku: Nënshkruhet kontrata për rifillimin e punimeve në hyrje-daljen e qytetit në drejtim të Prishtinës',
+    date: '18/09/2026',
+    url: 'https://gjilan.rks-gov.net/lajmet/',
+  },
+  {
+    title: 'Me nderim për dëshmorët, 27 vjet nga rivarrimi në Kodrën e Dëshmorëve',
+    date: '17/09/2026',
+    url: 'https://gjilan.rks-gov.net/lajmet/',
+  },
+  {
+    title: 'NJOFTIM PËR AFRIMIN E AFATIT TË KËSTIT TË DYTË TË TATIMIT NË PRONË',
+    date: '15/09/2026',
+    url: 'https://gjilan.rks-gov.net/lajmet/',
+  },
+]
+
+const loadNewsCache = () => {
+  try {
+    const cachedNews = JSON.parse(fs.readFileSync(newsCachePath, 'utf8'))
+    return Array.isArray(cachedNews) && cachedNews.length ? cachedNews : defaultNews
+  } catch {
+    return defaultNews
+  }
+}
+
+const saveNewsCache = (newsItems) => {
+  try {
+    fs.writeFileSync(newsCachePath, JSON.stringify(newsItems, null, 2))
+  } catch (error) {
+    console.warn('Unable to save news cache:', error.message)
+  }
+}
+
 const weatherCodeCycle = [2, 3, 61, 63, 45, 2, 80]
 let lastWeatherPayload = null
+let lastNewsPayload = loadNewsCache()
 
 const buildWeatherFallback = () => {
   const now = new Date()
@@ -1505,22 +1577,7 @@ app.post('/api/posts', requireAuth, upload.array('images', 10), async (req, res)
     details: `category=${post.category}, status=${post.status}`,
   })
 
-  await Promise.all(
-    [].flatMap((targetUser) =>
-      (targetUser.alertPreferences || [])
-        .filter((alert) => doesAlertMatchPost(alert, post))
-        .slice(0, 1)
-        .map(() =>
-          createNotification({
-            userEmail: targetUser.email,
-            type: 'interest_match',
-            title: 'Postim i ri qe mund te te interesoje',
-            message: `${post.title} u postua ne ${post.category}${post.price != null ? ` • ${post.price} €` : ''}.`,
-            relatedPostId: post._id,
-          }),
-        ),
-    ),
-  )
+  await notifyInterestedUsersForPost(post, req.user?.email)
   res.json(post)
 })
 
@@ -1654,26 +1711,59 @@ app.get('/api/reports', requireAdmin, async (req, res) => {
 
 app.post('/api/reports', async (req, res) => {
   if (!ensureDb(res)) return
+  const requestUser = await getOptionalUserFromRequest(req)
   const { postId, reason, reporterEmail } = req.body || {}
-  const report = await Report.create({ postId, reason, reporterEmail })
-  const reportCount = await Report.countDocuments({ postId })
+  if (!postId) {
+    return res.status(400).json({ error: 'missing_post_id' })
+  }
+
+  const normalizedReason = String(reason || '').trim() || 'Raportim nga useri'
+  const normalizedReporterEmail = String(reporterEmail || requestUser?.email || '')
+    .trim()
+    .toLowerCase()
+  const reporterKey = normalizedReporterEmail || getClientIp(req)
+  const reporterSource = normalizedReporterEmail ? 'user' : 'ip'
+
+  if (reportRateLimit(reporterKey)) {
+    return res.status(429).json({ error: 'too_many_reports' })
+  }
+
+  const existingReport = await Report.findOne({
+    postId,
+    reporterKey,
+    status: { $ne: 'closed' },
+  })
+  if (existingReport) {
+    return res.status(409).json({ error: 'report_already_exists' })
+  }
+
   const post = await Post.findById(postId)
-  if (post) {
-    post.reportCount = reportCount
-    if (reportCount >= 5 && post.status === 'active') {
-      post.status = 'review'
-    }
-    await post.save()
-    if (reportCount >= 5) {
-      await createAuditLog({
-        actor: null,
-        action: 'post_flagged_for_review',
-        targetType: 'post',
-        targetId: post._id,
-        targetLabel: post.title,
-        details: `reportCount=${reportCount}`,
-      })
-    }
+  if (!post) {
+    return res.status(404).json({ error: 'post_not_found' })
+  }
+
+  const report = await Report.create({
+    postId,
+    reason: normalizedReason,
+    reporterEmail: normalizedReporterEmail || undefined,
+    reporterKey,
+    reporterSource,
+  })
+  const reportCount = await Report.countDocuments({ postId })
+  post.reportCount = reportCount
+  if (reportCount >= 5 && post.status === 'active') {
+    post.status = 'review'
+  }
+  await post.save()
+  if (reportCount >= 5) {
+    await createAuditLog({
+      actor: null,
+      action: 'post_flagged_for_review',
+      targetType: 'post',
+      targetId: post._id,
+      targetLabel: post.title,
+      details: `reportCount=${reportCount}`,
+    })
   }
   res.json(report)
 })
@@ -1762,10 +1852,18 @@ app.get('/api/weather', async (req, res) => {
 })
 
 app.get('/api/news', async (req, res) => {
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), NEWS_FETCH_TIMEOUT_MS)
   try {
-    const response = await fetch(NEWS_URL)
+    const response = await fetch(NEWS_URL, {
+      signal: controller.signal,
+      headers: {
+        Accept: 'text/html,application/xhtml+xml',
+        'User-Agent': 'GjilanHub/1.0 (+https://gjilan.rks-gov.net/)',
+      },
+    })
     if (!response.ok) {
-      return res.status(502).json({ error: 'news_unavailable' })
+      throw new Error(`news_source_status_${response.status}`)
     }
     const html = await response.text()
     const anchorRegex = /<a[^>]+href="([^"]+)"[^>]*>(.*?)<\/a>/gis
@@ -1790,9 +1888,19 @@ app.get('/api/news', async (req, res) => {
       if (results.length >= 5) break
     }
 
+    if (!results.length) {
+      throw new Error('news_not_found_in_source')
+    }
+
+    lastNewsPayload = results
+    saveNewsCache(results)
     res.json(results)
   } catch (error) {
-    res.status(500).json({ error: 'news_failed' })
+    console.warn('News source unavailable:', error.message)
+    res.set('X-GjilanHub-News-Source', 'cache')
+    res.json(lastNewsPayload)
+  } finally {
+    clearTimeout(timeoutId)
   }
 })
 

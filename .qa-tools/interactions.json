@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Blej",
+    "errors": []
+  },
+  {
+    "category": "Shes",
+    "errors": []
+  },
+  {
+    "category": "Kerkoj",
+    "errors": []
+  },
+  {
+    "category": "Shpallje",
+    "errors": []
+  },
+  {
+    "category": "Evente",
+    "errors": []
+  },
+  {
+    "mapEmptyState": true
+  },
+  {
+    "mapSelection": "Harta per Policia"
+  },
+  {
+    "reportCallbackWithMockPost": true,
+    "errors": []
+  }
+]

@@ -221,7 +221,6 @@ const storeEventInterests = (items) => {
 
 const applyTheme = (theme) => {
   const resolvedTheme = theme === 'ocean' ? 'ocean' : 'light'
-  document.documentElement.classList.toggle('dark', resolvedTheme === 'ocean')
   document.body.classList.toggle('theme-ocean', resolvedTheme === 'ocean')
   localStorage.setItem('gh_theme', resolvedTheme)
   window.dispatchEvent(new CustomEvent('gh-theme-changed', { detail: resolvedTheme }))
@@ -1739,7 +1738,7 @@ const filterPostsForCategory = ({
   return [...filtered].sort(sortByRecent)
 }
 
-function CategoryDrivenCard({ post, activeMeta, onOpen }) {
+function CategoryDrivenCard({ post, activeMeta, onOpen, onReport }) {
   const kind = categoryDesignMap[activeMeta?.id] || 'marketplace'
   const images = Array.isArray(post.images) ? post.images.filter(Boolean) : []
   const image = images[0]
@@ -1798,26 +1797,26 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
       normalizedCategory === 'gastronomi'
         ? {
             icon: UtensilsCrossed,
-            badgeClass: 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400',
+            badgeClass: 'border-orange-500/30 text-orange-400',
           }
         : normalizedCategory === 'patundshmeri' || normalizedCategory === 'patundshmeri / qira'
           ? {
               icon: House,
-              badgeClass: 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400',
+              badgeClass: 'border-emerald-500/30 text-emerald-400',
             }
           : normalizedCategory === 'auto' || normalizedCategory === 'transport'
             ? {
                 icon: CarFront,
-                badgeClass: 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400',
+                badgeClass: 'border-sky-500/30 text-sky-400',
               }
             : normalizedCategory === 'teknologji' || normalizedCategory === 'it'
               ? {
                   icon: Cpu,
-                  badgeClass: 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400',
+                  badgeClass: 'border-violet-500/30 text-violet-400',
                 }
               : {
                   icon: Tag,
-                  badgeClass: 'border-slate-200 text-slate-500 dark:border-white/10 dark:text-slate-400',
+                  badgeClass: 'border-white/15 text-slate-300',
                 }
 
     const CategoryIcon = theme.icon
@@ -1826,7 +1825,7 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
       <button
         type="button"
         onClick={onClick}
-        className="group flex h-full w-full flex-col rounded-[2.5rem] border border-slate-100 bg-white p-10 text-left shadow-sm transition duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-[#020617] dark:shadow-none"
+        className="group flex h-full w-full flex-col rounded-[2.5rem] border border-white/10 bg-[#050505] p-8 text-left transition duration-300 hover:-translate-y-1"
       >
         <div className="flex flex-1 flex-col space-y-7">
           <div className="flex items-start justify-between gap-4">
@@ -1836,49 +1835,49 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
               <CategoryIcon size={15} strokeWidth={1.9} />
               {category || 'Biznes'}
             </span>
-            <span className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+            <span className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-slate-500">
               {date}
             </span>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-[2rem] font-black leading-[1.12] tracking-tight text-slate-950 dark:text-white">
+            <h3 className="text-[2rem] font-bold leading-[1.12] tracking-tight text-white">
               {title}
             </h3>
             {company ? (
-              <p className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-indigo-400">
                 <Building2 size={15} strokeWidth={1.9} />
                 {company}
               </p>
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-light text-slate-400">
             <span className="inline-flex items-center gap-2">
-              <MapPin size={16} strokeWidth={1.9} className="text-indigo-600" />
+              <MapPin size={16} strokeWidth={1.9} />
               {location || 'Gjilan'}
             </span>
             {price ? (
               <span className="inline-flex items-center gap-2">
-                <Banknote size={16} strokeWidth={1.9} className="text-indigo-600" />
+                <Banknote size={16} strokeWidth={1.9} />
                 {price}
               </span>
             ) : null}
             {schedule ? (
               <span className="inline-flex items-center gap-2">
-                <Clock3 size={16} strokeWidth={1.9} className="text-indigo-600" />
+                <Clock3 size={16} strokeWidth={1.9} />
                 {schedule}
               </span>
             ) : null}
           </div>
 
-          <p className="line-clamp-2 pr-4 text-[1rem] leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="line-clamp-2 pr-4 text-[1rem] leading-relaxed text-slate-400">
             {description}
           </p>
         </div>
 
         <div className="mt-10">
-            <span className="inline-flex min-h-[3.9rem] items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-950 px-7 py-3 text-base font-semibold text-white shadow-sm transition duration-300 dark:border-white/10 dark:bg-slate-950 dark:text-white">
+            <span className="announcement-card__cta inline-flex min-h-[3.9rem] items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-semibold transition duration-300">
             Lexo më shumë
             <ArrowRight size={16} strokeWidth={2.1} />
           </span>
@@ -1898,15 +1897,16 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(post)}
-        className="group flex h-full w-full flex-col rounded-[2.5rem] border border-slate-100 bg-white p-10 text-left shadow-sm transition duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-[#020617] dark:shadow-none"
+        className="group flex h-full w-full flex-col rounded-[1.75rem] border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
       >
-        <div className="relative overflow-hidden rounded-[2rem] border border-slate-100 bg-slate-50 p-6 dark:border-white/10 dark:bg-white/[0.03]">
+        <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-indigo-50/30 p-5 shadow-[inset_0_-18px_30px_rgba(148,163,184,0.08)]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.9),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(99,102,241,0.12),transparent_34%)]" />
           <div className="relative flex items-start justify-between gap-4">
-            <span className="inline-flex rounded-full border border-slate-200 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-slate-500 dark:border-white/10 dark:text-slate-400">
+            <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-indigo-600">
               Kërkon të blejë
             </span>
             {post.price ? (
-              <span className="text-2xl font-black tracking-tight text-slate-950 dark:text-white">
+              <span className="text-2xl font-extrabold tracking-tight text-slate-900">
                 {post.price} €
               </span>
             ) : null}
@@ -1928,7 +1928,7 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
                         event.stopPropagation()
                         showPrevMarketImage(event)
                       }}
-                      className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur"
+                      className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/28 text-white shadow-lg backdrop-blur"
                       aria-label="Foto paraprake"
                     >
                       <ChevronLeft className="h-4 w-4" strokeWidth={2.3} />
@@ -1939,7 +1939,7 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
                         event.stopPropagation()
                         showNextMarketImage(event)
                       }}
-                      className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur"
+                      className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/28 text-white shadow-lg backdrop-blur"
                       aria-label="Foto tjeter"
                     >
                       <ChevronRight className="h-4 w-4" strokeWidth={2.3} />
@@ -1964,7 +1964,7 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
               </>
             ) : (
               <div className="relative flex min-h-[9.5rem] items-end">
-                <div className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm dark:bg-white/10 dark:shadow-none">
+                <div className="relative inline-flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-sm">
                   <BuyIcon className="relative h-5.5 w-5.5 text-indigo-600" strokeWidth={2} />
                 </div>
               </div>
@@ -1972,18 +1972,18 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
           </div>
         </div>
         <div className="flex flex-1 flex-col pt-5">
-          <div className="mb-3 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-            <MapPin className="h-3.5 w-3.5 text-indigo-600" strokeWidth={2.2} />
+          <div className="mb-3 flex items-center gap-2 text-sm text-slate-500">
+            <MapPin className="h-3.5 w-3.5 text-sky-500" strokeWidth={2.2} />
             <span>{post.location || 'Gjilan'}</span>
           </div>
-          <h3 className="text-lg font-black leading-tight tracking-tight text-slate-950 dark:text-white">
+          <h3 className="text-lg font-bold leading-tight tracking-tight text-slate-900">
             {post.title}
           </h3>
-          <p className="mt-4 line-clamp-2 text-[1rem] leading-relaxed text-slate-500 dark:text-slate-400">
+          <p className="mt-4 line-clamp-2 text-[1rem] leading-relaxed text-slate-500">
             {post.content}
           </p>
           <div className="mt-auto pt-6">
-            <span className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-slate-950 px-4 py-3 text-sm font-semibold text-white shadow-sm transition duration-300 dark:border-white/10 dark:bg-slate-950 dark:text-white">
+            <span className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition duration-300 group-hover:bg-indigo-700">
               Shiko detajet
               <ArrowRight className="h-4 w-4 transition duration-300 group-hover:translate-x-1" strokeWidth={2.3} />
             </span>
@@ -2010,43 +2010,43 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
       .join('')
       .toUpperCase()
     return (
-      <article className="request-card candidate-request-card group relative flex h-full w-full flex-col overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white p-10 text-left shadow-sm transition duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-[#020617] dark:shadow-none [font-family:Inter,sans-serif]">
+      <article className="request-card candidate-request-card group relative flex h-full w-full flex-col overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#050505] p-8 text-left transition duration-300 hover:-translate-y-1 [font-family:Inter,sans-serif]">
         <div className="pointer-events-none absolute right-0 top-0 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.16),transparent_68%)] opacity-90" />
         <button type="button" onClick={() => onOpen(post)} className="relative flex flex-1 flex-col text-left">
           <div className="mb-7 flex items-start justify-between gap-4">
-            <div className="candidate-request-card__avatar inline-flex h-12 w-12 items-center justify-center rounded-[1.1rem] border border-slate-200 bg-slate-50 text-[1.45rem] font-bold text-slate-800 dark:border-white/10 dark:bg-white/10 dark:text-white">
+            <div className="candidate-request-card__avatar inline-flex h-12 w-12 items-center justify-center rounded-[1.1rem] border border-white/10 bg-gradient-to-br from-white to-slate-200 text-[1.45rem] font-bold text-slate-800">
               {avatarInitials || 'KP'}
             </div>
-            <span className="candidate-request-card__badge inline-flex pt-1 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+            <span className="candidate-request-card__badge inline-flex pt-1 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-indigo-400">
               Kerkoj angazhim
             </span>
           </div>
 
           <div className="flex flex-1 flex-col space-y-6">
-            <h3 className="candidate-request-card__title text-[2rem] font-black leading-[1.12] tracking-tight text-slate-950 dark:text-white">
+            <h3 className="candidate-request-card__title text-[2rem] font-bold leading-[1.12] tracking-tight text-white">
               {title}
             </h3>
 
-            <div className="candidate-request-card__meta flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-500 dark:text-slate-400">
+            <div className="candidate-request-card__meta flex flex-wrap gap-x-6 gap-y-3 text-sm font-light text-slate-400">
               <span className="inline-flex items-center gap-2">
-                <MapPin size={16} className="candidate-request-card__pill-icon text-indigo-600" strokeWidth={1.9} />
+                <MapPin size={16} className="candidate-request-card__pill-icon text-slate-500" strokeWidth={1.9} />
                 {post.location || 'Gjilan'}
               </span>
               {profile.age ? (
                 <span className="inline-flex items-center gap-2">
-                  <User size={16} className="candidate-request-card__pill-icon text-indigo-600" strokeWidth={1.9} />
+                  <User size={16} className="candidate-request-card__pill-icon text-slate-500" strokeWidth={1.9} />
                   {profile.age} vjeç
                 </span>
               ) : null}
               {profile.experienceYears ? (
                 <span className="inline-flex items-center gap-2">
-                  <Clock3 size={16} className="candidate-request-card__pill-icon text-indigo-600" strokeWidth={1.9} />
+                  <Clock3 size={16} className="candidate-request-card__pill-icon text-slate-500" strokeWidth={1.9} />
                   {profile.experienceYears}
                 </span>
               ) : null}
             </div>
 
-            <p className="candidate-request-card__summary border-l border-slate-200 pl-4 text-[1rem] font-light italic leading-relaxed text-slate-500 line-clamp-2 dark:border-white/10 dark:text-slate-400">
+            <p className="candidate-request-card__summary border-l border-white/10 pl-4 text-[1rem] font-light italic leading-relaxed text-slate-400 line-clamp-2">
               {summaryText}
             </p>
 
@@ -2055,7 +2055,7 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="candidate-request-card__skill rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[0.9rem] font-medium text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400"
+                    className="candidate-request-card__skill rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.9rem] font-medium text-slate-300"
                   >
                     {skill}
                   </span>
@@ -2065,11 +2065,11 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
           </div>
         </button>
 
-        <div className="relative mt-8 flex w-full items-center justify-between gap-4 border-t border-slate-100 pt-8 pb-0 dark:border-white/10">
+        <div className="relative mt-8 flex w-full items-center justify-between gap-4 border-t border-white/10 pt-8 pb-0">
           <button
             type="button"
             onClick={() => onOpen(post)}
-            className="candidate-request-card__cta inline-flex min-h-[3.7rem] shrink-0 items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-base font-semibold text-white transition duration-300 dark:bg-white dark:text-slate-950 sm:px-7"
+            className="candidate-request-card__cta inline-flex min-h-[3.7rem] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-base font-semibold text-black transition duration-300 hover:bg-slate-100 sm:px-7"
           >
             <Send size={18} strokeWidth={2.1} />
             Send Message
@@ -2086,7 +2086,7 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
                   link.id === 'whatsapp'
                     ? 'candidate-request-card__contact--whatsapp'
                     : 'candidate-request-card__contact--viber'
-                } inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition duration-200 hover:scale-105 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300`}
+                } inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition duration-200 hover:scale-105 hover:border-white/20 hover:bg-white/8`}
                 aria-label={link.label}
                 title={link.label}
               >
@@ -2101,17 +2101,11 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
               type="button"
               onClick={(event) => {
                 event.stopPropagation()
-                fetch('/api/reports', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    postId: post._id,
-                    reason: 'Raportim nga useri',
-                  }),
-                })
+                onReport?.(post._id)
               }}
-              className="candidate-request-card__report inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition duration-200 hover:scale-105 hover:border-red-400/20 hover:text-red-400 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
+              className="candidate-request-card__report inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition duration-200 hover:scale-105 hover:border-red-400/20 hover:text-red-400"
               aria-label="Raporto"
+              disabled={!onReport}
               title="Raporto"
             >
               <Flag size={18} strokeWidth={2} />
@@ -2197,50 +2191,49 @@ function CategoryDrivenCard({ post, activeMeta, onOpen }) {
 
   if (kind === 'event') {
     const eventProfile = parseEventProfile(post)
+    const eventType = getEventTypeMeta(eventProfile.type)
     return (
-      <button
-        type="button"
-        onClick={() => onOpen(post)}
-        className="group flex h-full w-full flex-col overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white text-left shadow-sm transition duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-[#020617] dark:shadow-none"
-      >
-        <div className="relative overflow-hidden rounded-t-[2.5rem] border-b border-slate-100 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03]">
-          {image ? <img src={image} alt="" className="h-64 w-full object-cover" /> : null}
-          <div className="absolute left-6 top-6 inline-flex min-w-[74px] flex-col rounded-[1.5rem] bg-white px-4 py-3 text-slate-950 shadow-sm dark:bg-[#0f172a] dark:text-white dark:shadow-none">
-            <span className="text-3xl font-black leading-none">{monthBadge.day}</span>
-            <span className="mt-2 text-sm font-bold uppercase tracking-[0.22em] text-red-500 dark:text-indigo-400">{monthBadge.month}</span>
+      <button type="button" onClick={() => onOpen(post)} className="event-card">
+        <div className={`event-card__media event-card__media--${eventType.tone}`}>
+          {image ? <img src={image} alt="" className="event-card__image" /> : null}
+          <div className="event-card__media-overlay" />
+          <div className="event-card__date">
+            <span className="event-card__day">{monthBadge.day}</span>
+            <span className="event-card__month">{monthBadge.month}</span>
           </div>
-          <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/50 bg-black/25 px-4 py-2 text-sm font-medium text-white backdrop-blur">
-            {eventProfile.type || 'Event'}
+          <span className={`event-card__type event-card__type--${eventType.tone}`}>
+            <span aria-hidden="true">{eventType.icon}</span>
+            {eventType.label}
           </span>
         </div>
-        <div className="flex flex-1 flex-col p-8">
-          <h3 className="text-[2rem] font-black leading-[1.08] tracking-tight text-slate-950 dark:text-white">{post.title}</h3>
-          <p className="mt-3 inline-flex items-center gap-2 text-base font-medium text-slate-500 dark:text-slate-400">
+        <div className="event-card__body">
+          <h3 className="event-card__title">{post.title}</h3>
+          <p className="event-card__organizer">
             {eventProfile.organizer}
-            <ShieldCheck className="h-4.5 w-4.5 text-indigo-600" strokeWidth={2} />
+            <ShieldCheck className="event-card__verified" strokeWidth={2} />
           </p>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm font-medium text-slate-500 dark:text-slate-400">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 dark:border-white/10">
-              <Clock3 size={15} strokeWidth={1.9} aria-hidden="true" className="text-indigo-600" />
+          <div className="event-card__stats">
+            <span className="event-card__stat">
+              <Clock3 size={15} strokeWidth={1.9} aria-hidden="true" />
               {eventProfile.time}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 dark:border-white/10">
-              <MapPin size={15} strokeWidth={1.9} aria-hidden="true" className="text-indigo-600" />
+            <span className="event-card__stat">
+              <MapPin size={15} strokeWidth={1.9} aria-hidden="true" />
               {eventProfile.location}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-4 py-2 dark:border-white/10">
-              <Ticket size={15} strokeWidth={1.9} aria-hidden="true" className="text-indigo-600" />
+            <span className="event-card__stat">
+              <Ticket size={15} strokeWidth={1.9} aria-hidden="true" />
               {eventProfile.entry}
             </span>
           </div>
-          <p className="mt-6 line-clamp-3 text-base leading-8 text-slate-500 dark:text-slate-400">{eventProfile.description || post.content}</p>
-          <div className="mt-auto flex items-end justify-between gap-4 pt-8">
-            <span className="inline-flex min-w-[10.5rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-slate-950 px-6 py-3 text-base font-semibold text-white shadow-sm dark:border-white/10 dark:bg-slate-950 dark:text-white">
+          <p className="event-card__text line-clamp-2">{eventProfile.description || post.content}</p>
+          <div className="event-card__actions">
+            <span className="event-card__cta">
               Merr pjese
               <ArrowUpRight size={16} strokeWidth={2.1} />
             </span>
-            <div className="text-slate-600 dark:text-slate-300">
-              <span className="inline-flex items-center gap-2 text-base">
+            <div className="event-card__actions-sub">
+              <span className="event-card__calendar">
                 <Plus size={15} strokeWidth={2} />
                 Add to Calendar
               </span>
@@ -2406,7 +2399,7 @@ function ThemeToggle() {
         aria-selected={isOcean}
       >
         <Moon className="h-4 w-4" />
-        <span>Dark</span>
+        <span>Blue</span>
       </button>
     </div>
   )
@@ -5909,7 +5902,7 @@ function AdminControlTower({
                           entry.banned ? 'danger' : entry.emailVerified ? 'success' : 'warning'
                         }`}
                       >
-                        {entry.banned ? 'I bllokuar' : entry.emailVerified ? 'Aktiv' : 'Ne pritje te verifikimit'}
+                        {entry.banned ? 'I bllokuar' : entry.emailVerified ? 'Aktiv' : 'Pa-Verifikuar'}
                       </span>
                       <select
                         className="admin-inline-select"
@@ -6620,6 +6613,7 @@ function Signup() {
 
 function Login() {
   const [status, setStatus] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [showResendVerification, setShowResendVerification] = useState(false)
   const [resendStatus, setResendStatus] = useState('')
   const [form, setForm] = useState({ email: '', password: '' })
@@ -6627,6 +6621,8 @@ function Login() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+    if (submitting) return
+    setSubmitting(true)
     setStatus('')
     setResendStatus('')
     setShowResendVerification(false)
@@ -6647,7 +6643,9 @@ function Login() {
       }
 
       const payload = await response.json().catch(() => null)
-      if (payload?.error === 'user_not_found') {
+      if (payload?.error === 'database_unavailable' || response.status === 503) {
+        setStatus('Hyrja është përkohësisht e padisponueshme. Provo përsëri më vonë.')
+      } else if (payload?.error === 'user_not_found') {
         setStatus('Kjo llogari nuk ekziston ende. Regjistrohu fillimisht.')
       } else if (payload?.error === 'ambiguous_login_identifier') {
         setStatus('Ka me shume se nje llogari me kete username. Shkruaj email-in e plote.')
@@ -6667,6 +6665,8 @@ function Login() {
       }
     } catch {
       setStatus('Nuk po lidhet me serverin. Kontrollo backend-in.')
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -6693,6 +6693,9 @@ function Login() {
               className="rounded-2xl border border-ink-800/10 px-4 py-2"
               placeholder="Email ose username"
               type="text"
+              name="username"
+              autoComplete="username"
+              required
               value={form.email}
               onChange={(event) =>
                 setForm((prev) => ({ ...prev, email: event.target.value }))
@@ -6702,6 +6705,9 @@ function Login() {
               className="rounded-2xl border border-ink-800/10 px-4 py-2"
               placeholder="Fjalekalimi"
               type="password"
+              name="password"
+              autoComplete="current-password"
+              required
               value={form.password}
               onChange={(event) =>
                 setForm((prev) => ({ ...prev, password: event.target.value }))
@@ -6709,11 +6715,12 @@ function Login() {
             />
             <button
               type="submit"
-              className="rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white"
+              disabled={submitting}
+              className="rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60"
             >
-              Kycu
+              {submitting ? 'Duke u kyçur...' : 'Kycu'}
             </button>
-            {status && <p className="text-xs text-ink-700">{status}</p>}
+            {status && <p role="status" className="text-xs text-ink-700">{status}</p>}
             {showResendVerification ? (
               <button
                 type="button"
@@ -7615,6 +7622,9 @@ const helpMapLocations = [
 const buildMapSearchUrl = (query) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 
+const buildMapEmbedUrl = (query) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`
+
 const helpMapOverviewUrl = buildMapSearchUrl(
   'Qendra e Gjilanit, Spitali Rajonal Gjilan, Stacioni i Autobuseve Gjilan, Policia e Kosoves Gjilan, ATK Gjilan, Komuna e Gjilanit',
 )
@@ -8109,36 +8119,46 @@ const getEmergencyIcon = (name) => {
 const getEmergencyToneClasses = (tone) => {
   if (tone === 'red') {
     return {
-      glow: 'hover:shadow-[0_24px_56px_rgba(244,63,94,0.16)]',
-      icon: 'text-rose-500 dark:text-rose-300',
-      orb: 'bg-rose-400/20 dark:bg-rose-400/16',
+      border: 'border-[rgba(120,150,184,0.44)]',
+      glow: 'hover:shadow-[0_22px_48px_rgba(244,63,94,0.18)]',
+      icon: 'text-rose-300',
+      action: 'text-rose-200',
+      orb: 'bg-rose-400/16',
     }
   }
   if (tone === 'blue') {
     return {
-      glow: 'hover:shadow-[0_24px_56px_rgba(59,130,246,0.16)]',
-      icon: 'text-blue-600 dark:text-sky-300',
-      orb: 'bg-blue-400/20 dark:bg-sky-400/16',
+      border: 'border-[rgba(120,150,184,0.44)]',
+      glow: 'hover:shadow-[0_22px_48px_rgba(56,189,248,0.18)]',
+      icon: 'text-sky-300',
+      action: 'text-sky-200',
+      orb: 'bg-sky-400/16',
     }
   }
   if (tone === 'amber') {
     return {
-      glow: 'hover:shadow-[0_24px_56px_rgba(245,158,11,0.14)]',
-      icon: 'text-amber-500 dark:text-amber-300',
-      orb: 'bg-amber-300/20 dark:bg-amber-300/12',
+      border: 'border-[rgba(120,150,184,0.44)]',
+      glow: 'hover:shadow-[0_22px_48px_rgba(251,191,36,0.14)]',
+      icon: 'text-amber-300',
+      action: 'text-amber-200',
+      orb: 'bg-amber-300/12',
     }
   }
   if (tone === 'emerald') {
     return {
-      glow: 'hover:shadow-[0_24px_56px_rgba(16,185,129,0.16)]',
-      icon: 'text-emerald-500 dark:text-emerald-300',
-      orb: 'bg-emerald-400/20 dark:bg-emerald-400/16',
+      border: 'border-[rgba(120,150,184,0.44)]',
+      glow: 'hover:shadow-[0_22px_48px_rgba(52,211,153,0.18)]',
+      icon: 'text-emerald-300',
+      action: 'text-emerald-200',
+      orb: 'bg-emerald-400/16',
     }
   }
   return {
-    glow: 'hover:shadow-[0_24px_56px_rgba(34,211,238,0.16)]',
-    icon: 'text-cyan-500 dark:text-cyan-300',
-    orb: 'bg-cyan-400/20 dark:bg-cyan-400/16',
+    border: 'border-[rgba(120,150,184,0.44)]',
+    glow: 'hover:shadow-[0_22px_48px_rgba(34,211,238,0.18)]',
+    icon: 'text-cyan-300',
+    action: 'text-cyan-200',
+    orb: 'bg-cyan-400/16',
   }
 }
 
@@ -8195,6 +8215,35 @@ function HelpMapOfflineCard() {
   }, [searchValue])
 
   const featuredLocations = filteredLocations.slice(0, 5)
+  const [selectedLocationName, setSelectedLocationName] = useState(
+    () => featuredLocations[0]?.name || defaultHelpMapLocations[0]?.name || helpMapLocations[0]?.name || '',
+  )
+
+  useEffect(() => {
+    if (!featuredLocations.length) {
+      setSelectedLocationName('')
+      return
+    }
+
+    const selectedStillVisible = featuredLocations.some(
+      (location) => location.name === selectedLocationName,
+    )
+
+    if (!selectedStillVisible) {
+      setSelectedLocationName(featuredLocations[0].name)
+    }
+  }, [featuredLocations, selectedLocationName])
+
+  const selectedLocation =
+    featuredLocations.find((location) => location.name === selectedLocationName) ||
+    filteredLocations.find((location) => location.name === selectedLocationName) ||
+    featuredLocations[0] ||
+    filteredLocations[0] ||
+    null
+
+  const selectedMapQuery = selectedLocation?.query || 'Qendra e Gjilanit, Kosovo'
+  const selectedMapEmbedUrl = buildMapEmbedUrl(selectedMapQuery)
+  const selectedMapSearchUrl = buildMapSearchUrl(selectedMapQuery)
 
   const getLocationIcon = (locationName) => {
     const normalizedName = String(locationName || '').toLowerCase()
@@ -8245,30 +8294,96 @@ function HelpMapOfflineCard() {
           </div>
         </div>
 
-        <div className="mt-3 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-2.5 shadow-sm">
-          <div className="grid gap-2.5">
+        <div className="mt-3 overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.03] shadow-sm">
+          <div className="border-b border-white/10 bg-black/10 px-2.5 py-2.5">
+            <div className="overflow-hidden rounded-[1.15rem] border border-white/10 bg-slate-950/45">
+              <iframe
+                title={selectedLocation ? `Harta per ${selectedLocation.name}` : 'Harta e Gjilanit'}
+                src={selectedMapEmbedUrl}
+                className="h-56 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[0.68rem] uppercase tracking-[0.18em] text-white/48">
+                  Lokacioni i zgjedhur
+                </p>
+                <p className="truncate text-sm font-semibold text-white">
+                  {selectedLocation?.name || 'Zgjidh nje lokacion'}
+                </p>
+              </div>
+              <a
+                href={selectedMapSearchUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-[0.72rem] font-semibold text-cyan-200 transition hover:border-cyan-300/40 hover:bg-cyan-400/15"
+              >
+                <MapPinned className="h-3.5 w-3.5" strokeWidth={2} />
+                Hape ne Maps
+              </a>
+            </div>
+          </div>
+
+          <div className="p-2.5">
+            <div className="grid gap-2.5">
             {featuredLocations.map((location) => {
               const Icon = getLocationIcon(location.name)
+              const isSelected = location.name === selectedLocation?.name
 
               return (
-                <div
+                <button
                   key={location.name}
-                  className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/[0.04] px-3.5 py-2.5 transition hover:bg-white/5"
+                  type="button"
+                  onClick={() => setSelectedLocationName(location.name)}
+                  className={`flex w-full items-center justify-between rounded-2xl border px-3.5 py-2.5 text-left transition ${
+                    isSelected
+                      ? 'border-cyan-300/35 bg-cyan-400/[0.08] shadow-[0_14px_32px_rgba(34,211,238,0.12)]'
+                      : 'border-white/8 bg-white/[0.04] hover:bg-white/5'
+                  }`}
+                  aria-pressed={isSelected}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-white/[0.07] text-cyan-300">
+                    <div
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-2xl ${
+                        isSelected ? 'bg-cyan-400/18 text-cyan-100' : 'bg-white/[0.07] text-cyan-300'
+                      }`}
+                    >
                       <Icon className="h-4.5 w-4.5" strokeWidth={2.1} />
                     </div>
-                    <span className="text-[0.98rem] font-medium text-white">{location.name}</span>
+                    <div>
+                      <span className="block text-[0.98rem] font-medium text-white">
+                        {location.name}
+                      </span>
+                      <span className="block text-[0.72rem] text-white/45">
+                        Kliko per fokus ne harte
+                      </span>
+                    </div>
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/15 bg-emerald-400/10 px-3 py-1 text-[0.72rem] font-semibold text-emerald-200">
+                  <span
+                    className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.72rem] font-semibold ${
+                      isSelected
+                        ? 'border border-cyan-300/20 bg-cyan-400/12 text-cyan-100'
+                        : 'border border-emerald-400/15 bg-emerald-400/10 text-emerald-200'
+                    }`}
+                  >
                     <span className="relative flex h-2.5 w-2.5">
-                      <span className="absolute inset-0 rounded-full bg-emerald-400 opacity-75 animate-ping" />
-                      <span className="relative rounded-full bg-emerald-400 p-[4px]" />
+                      <span
+                        className={`absolute inset-0 rounded-full opacity-75 animate-ping ${
+                          isSelected ? 'bg-cyan-300' : 'bg-emerald-400'
+                        }`}
+                      />
+                      <span
+                        className={`relative rounded-full p-[4px] ${
+                          isSelected ? 'bg-cyan-300' : 'bg-emerald-400'
+                        }`}
+                      />
                     </span>
-                    Live
+                    {isSelected ? 'Ne harte' : 'Live'}
                   </span>
-                </div>
+                </button>
               )
             })}
 
@@ -8277,6 +8392,7 @@ function HelpMapOfflineCard() {
                 Nuk u gjet asnje lokacion per kerkimin tend.
               </div>
             ) : null}
+            </div>
           </div>
         </div>
       </div>
@@ -8771,7 +8887,6 @@ function Home() {
   const [draftCategoryFilters, setDraftCategoryFilters] = useState(defaultCategoryFilters)
   const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
-  const [helpMapQuery, setHelpMapQuery] = useState('')
   const [content, setContent] = useState({
     loading: true,
     data: {
@@ -8883,6 +8998,58 @@ function Home() {
       setEventActionMessage('Nuk u arrit te kopjohet linku i eventit.')
     }
   }
+  const handleReportPost = async (postId) => {
+    if (!postId) return
+
+    try {
+      const response = await fetch('/api/reports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          postId,
+          reason: 'Raportim nga useri',
+        }),
+      })
+
+      if (response.ok) {
+        window.alert('Raportimi u dergua me sukses.')
+        return
+      }
+
+      const payload = await response.json().catch(() => null)
+      if (payload?.error === 'report_already_exists') {
+        window.alert('Ky postim eshte raportuar tashme nga kjo pajisje ose llogari.')
+        return
+      }
+      if (payload?.error === 'too_many_reports') {
+        window.alert('Ke derguar shume raportime. Provo perseri me vone.')
+        return
+      }
+
+      window.alert('Raportimi deshtoi. Provo perseri.')
+    } catch {
+      window.alert('Nuk u arrit te dergohet raportimi.')
+    }
+  }
+
+  const loadPublicPosts = async () => {
+    const response = await fetch('/api/posts')
+    if (!response.ok) throw new Error('posts_failed')
+    const payload = await response.json()
+    setPosts(
+      Array.isArray(payload)
+        ? payload.filter((post) => !isLegacyDemoPost(post)).map(normalizePostMedia)
+        : [],
+    )
+  }
+
+  const loadPublicAds = async () => {
+    const response = await fetch('/api/ads')
+    if (!response.ok) throw new Error('ads_failed')
+    const payload = await response.json()
+    setAdsData(Array.isArray(payload) ? payload : [])
+  }
+
   const filteredPosts = useMemo(
     () =>
       filterPostsForCategory({
@@ -8986,20 +9153,8 @@ function Home() {
     loadContent()
     loadWeather()
     loadNews()
-    fetch('/api/posts')
-      .then((response) => response.json())
-      .then((payload) =>
-        setPosts(
-          Array.isArray(payload)
-            ? payload.filter((post) => !isLegacyDemoPost(post)).map(normalizePostMedia)
-            : [],
-        ),
-      )
-      .catch(() => setPosts([]))
-    fetch('/api/ads')
-      .then((response) => response.json())
-      .then((payload) => setAdsData(payload))
-      .catch(() => setAdsData([]))
+    loadPublicPosts().catch(() => setPosts([]))
+    loadPublicAds().catch(() => setAdsData([]))
     return () => window.removeEventListener('gh-auth-changed', syncUser)
   }, [])
 
@@ -9036,50 +9191,11 @@ function Home() {
           setContent({ loading: false, data: payload, error: null }),
         )
         .catch(() => null)
-      fetch('/api/posts')
-        .then((response) => response.json())
-        .then((payload) =>
-          setPosts(
-            Array.isArray(payload)
-              ? payload.filter((post) => !isLegacyDemoPost(post)).map(normalizePostMedia)
-              : [],
-          ),
-        )
-        .catch(() => null)
-      fetch('/api/ads')
-        .then((response) => response.json())
-        .then((payload) => setAdsData(payload))
-        .catch(() => null)
+      loadPublicPosts().catch(() => null)
+      loadPublicAds().catch(() => null)
     }, 15000)
     return () => clearInterval(interval)
   }, [])
-
-  const filteredHelpMapLocations = useMemo(() => {
-    const normalizedQuery = helpMapQuery.trim().toLowerCase()
-    if (!normalizedQuery) return defaultHelpMapLocations
-
-    return helpMapLocations
-      .map((place) => {
-        const haystack = `${place.name} ${place.query}`.toLowerCase()
-        const name = place.name.toLowerCase()
-        let score = Number.POSITIVE_INFINITY
-
-        if (name === normalizedQuery) score = 0
-        else if (name.startsWith(normalizedQuery)) score = 1
-        else if (name.includes(normalizedQuery)) score = 2
-        else if (haystack.includes(normalizedQuery)) score = 3
-
-        return { place, score, length: place.name.length }
-      })
-      .filter((entry) => Number.isFinite(entry.score))
-      .sort((left, right) => {
-        if (left.score !== right.score) return left.score - right.score
-        if (left.length !== right.length) return left.length - right.length
-        return left.place.name.localeCompare(right.place.name)
-      })
-      .slice(0, 3)
-      .map((entry) => entry.place)
-  }, [helpMapQuery])
 
   const recentPosts = useMemo(
     () => (posts.length ? posts.slice(0, 3) : fallbackRecentPosts),
@@ -9185,13 +9301,13 @@ function Home() {
   ]
 
   return (
-    <div className="relative overflow-hidden bg-slate-50 text-slate-950 dark:bg-[#030712] dark:text-white">
+    <div className="relative overflow-hidden">
       <div className="absolute inset-0 grid-sheen opacity-60" />
       <div className="absolute -top-32 right-0 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl" />
       <div className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-leaf-500/15 blur-3xl" />
 
-      <div className="landing-shell relative mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-12 pt-6 antialiased sm:px-6 sm:pb-16 sm:pt-8">
-        <header className="landing-header sticky top-4 z-40 flex flex-col gap-3 rounded-[2.5rem] border border-white/60 bg-transparent px-4 py-3 backdrop-blur-xl sm:px-5 dark:border-white/10 lg:flex-row lg:items-center lg:justify-between">
+      <div className="landing-shell relative mx-auto flex min-h-screen max-w-6xl flex-col px-4 pb-12 pt-4 antialiased sm:px-6 sm:pb-16 sm:pt-6">
+        <header className="landing-header sticky top-3 z-40 flex flex-col gap-3 rounded-[1.9rem] border-b border-slate-100/90 bg-white/80 px-4 py-3 shadow-[0_16px_40px_rgba(15,23,42,0.08)] backdrop-blur-md sm:px-5 lg:flex-row lg:items-center lg:justify-between">
           <button
             type="button"
             onClick={() => {
@@ -9202,14 +9318,14 @@ function Home() {
             }}
             className="landing-brand flex min-w-0 items-center gap-3 text-left"
           >
-            <span className="landing-brand__mark flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-lg font-bold tracking-[0.18em] text-slate-950 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:shadow-none">
+            <span className="landing-brand__mark flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-lg font-bold tracking-[0.18em] text-slate-950 shadow-[0_10px_22px_rgba(15,23,42,0.08)]">
               GH
             </span>
             <div className="min-w-0">
-              <p className="landing-brand__title truncate font-display text-lg font-black tracking-tight text-slate-950 dark:text-white">
+              <p className="landing-brand__title truncate font-display text-lg font-bold tracking-tight text-ink-900">
                 GjilanHub
               </p>
-              <p className="landing-brand__tag truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="landing-brand__tag truncate text-[11px] font-medium text-slate-500">
                 Zemra digjitale e qytetit
               </p>
             </div>
@@ -9218,7 +9334,7 @@ function Home() {
             <div className="flex justify-start sm:flex-1 sm:justify-center lg:justify-center">
               <ThemeToggle />
             </div>
-            <nav className="landing-nav flex flex-wrap items-center gap-3 text-sm text-slate-700 dark:text-slate-300 sm:justify-end sm:gap-4">
+            <nav className="landing-nav flex flex-wrap items-center gap-3 text-sm text-ink-700 sm:justify-end sm:gap-4">
             {user ? (
               <>
                 {user.role === 'admin' ? (
@@ -9232,13 +9348,13 @@ function Home() {
                 {user.role !== 'admin' ? (
                   <>
                     <Link
-                      className="landing-nav__ghost rounded-full px-2 py-2 font-medium text-slate-600 transition hover:text-indigo-600 dark:text-slate-300"
+                      className="landing-nav__ghost rounded-full px-2 py-2 font-medium text-slate-600 transition hover:text-indigo-600"
                       to="/user?tab=posts"
                     >
                       Postimet e mia
                     </Link>
                     <Link
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:scale-105 hover:bg-black dark:border-white/10 dark:bg-slate-950 dark:text-white dark:hover:bg-black"
+                      className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(15,23,42,0.18)] transition hover:scale-105 hover:bg-slate-900"
                       to="/user?tab=new"
                     >
                       <Plus className="h-4 w-4" />
@@ -9250,11 +9366,11 @@ function Home() {
                   <button
                     type="button"
                     onClick={() => setIsUserMenuOpen((prev) => !prev)}
-                    className="landing-profile flex items-center gap-3 rounded-full border border-slate-200 bg-white/90 px-2.5 py-2 pr-4 text-left text-slate-950 shadow-sm transition hover:bg-white dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:shadow-none"
+                    className="landing-profile flex items-center gap-3 rounded-full border border-slate-200/80 bg-white/90 px-2.5 py-2 pr-4 text-left text-ink-900 shadow-[0_10px_24px_rgba(15,23,42,0.06)] transition hover:bg-white"
                   >
                     <div className="relative shrink-0">
                       <UserAvatar user={user} size="sm" />
-                      <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-indigo-600 dark:border-[#020617]" aria-hidden="true" />
+                      <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" aria-hidden="true" />
                     </div>
                     <div className="hidden sm:block">
                       <p className="text-sm font-medium leading-none">
@@ -9341,7 +9457,7 @@ function Home() {
                 </Link>
                 <Link
                   to="/signup"
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(15,23,42,0.18)] transition hover:scale-105 hover:bg-black dark:border-white/10 dark:bg-slate-950 dark:text-white dark:hover:bg-black"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_30px_rgba(15,23,42,0.18)] transition hover:scale-105 hover:bg-slate-900"
                 >
                   <Plus className="h-4 w-4" />
                   Krijo Postim
@@ -9352,51 +9468,29 @@ function Home() {
           </div>
         </header>
 
-        <div className="mt-12">
-          <PartnerLogoMarquee />
-        </div>
+        <PartnerLogoMarquee />
 
-        <section className="mt-12">
+        <section className="mt-8">
           <div className="category-shell">
             <div className="category-shell__label">
               <span className="category-shell__eyebrow">City Hub</span>
               <p className="category-shell__title">Eksploro ritmin e qytetit ne nje rrjedhe te vetme</p>
             </div>
-            <div className="category-shell__actions overflow-x-auto scrollbar-hide">
-              <div className="category-shell__chips flex min-w-max flex-nowrap gap-3">
+            <div className="category-shell__actions">
+              <div className="category-shell__chips">
                 {topCategories.map((category) => (
                   <button
                     key={category.id}
                     type="button"
-                    data-force-dark-button={category.id === activeCategory ? 'true' : undefined}
                     onClick={() => {
                       setActiveCategory(category.id)
                       setFocusMode(true)
                     }}
-                    style={
-                      category.id === activeCategory
-                        ? {
-                            background: 'linear-gradient(135deg, #2563eb, #4f46e5)',
-                            color: '#ffffff',
-                            borderColor: 'rgba(96,165,250,0.55)',
-                            boxShadow: '0 0 0 1px rgba(147,197,253,0.18), 0 16px 32px rgba(37,99,235,0.32)',
-                          }
-                        : undefined
-                    }
-                    className={`inline-flex shrink-0 items-center gap-2.5 rounded-full border px-3 py-1.5 text-sm font-semibold tracking-tight transition ${
-                      category.id === activeCategory
-                        ? '!text-white hover:brightness-110 dark:!text-white'
-                        : 'border-slate-200 bg-white text-slate-600 shadow-sm hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:shadow-none'
+                    className={`category-chip ${category.chipClass} ${
+                      category.id === activeCategory ? 'category-chip--active' : ''
                     }`}
                   >
-                    <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full border ${
-                        category.id === activeCategory
-                          ? 'border-white/20 bg-white/14 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
-                          : 'border-current/10 bg-slate-50 text-indigo-600 dark:bg-white/5'
-                      }`}
-                      aria-hidden="true"
-                    >
+                    <span className="category-chip__icon" aria-hidden="true">
                       <CategoryIcon name={category.icon} />
                     </span>
                     <span>{category.label}</span>
@@ -9408,16 +9502,16 @@ function Home() {
         </section>
 
         {!focusMode && (
-          <section className="city-pulse-section mt-6">
-            <div className="city-pulse-shell rounded-[2.5rem] border border-slate-100 bg-white p-10 shadow-sm dark:border-white/10 dark:bg-[#020617] dark:shadow-none">
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+          <section className="mt-6">
+            <div className="rounded-3xl border border-ink-800/10 bg-white/85 p-6 shadow-card">
+              <p className="text-xs uppercase tracking-[0.2em] text-ink-700">
                 Pulsi i qytetit
               </p>
-            <h3 className="mt-2 font-display text-2xl font-black text-slate-950 dark:text-white">
+            <h3 className="mt-2 font-display text-2xl font-semibold text-ink-900">
               Cfare po ndodh ne Gjilan sot
             </h3>
               <div className="news-hero-grid mt-4 grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
-                <div className="city-pulse-weather rounded-2xl border border-ink-800/10 bg-mist-50 p-4 lg:sticky lg:top-6">
+                <div className="rounded-2xl border border-ink-800/10 bg-mist-50 p-4 lg:sticky lg:top-6">
                   {weather.loading ? (
                     <p className="mt-3 text-sm text-ink-700">
                       Duke u perditesuar...
@@ -9430,7 +9524,7 @@ function Home() {
                     <WeatherIconCard weather={weather.data} />
                   )}
                 </div>
-                <div className="city-pulse-news rounded-2xl border border-ink-800/10 bg-mist-50 p-4">
+                <div className="rounded-2xl border border-ink-800/10 bg-mist-50 p-4">
                   <p className="text-xs uppercase tracking-[0.2em] text-ink-700">
                     Lajme ditore
                   </p>
@@ -9503,13 +9597,7 @@ function Home() {
                   ) : null}
                   <button
                     type="button"
-                    data-force-dark-button="true"
-                    style={{
-                      backgroundColor: '#0f172a',
-                      color: '#ffffff',
-                      borderColor: 'rgba(255,255,255,0.1)',
-                    }}
-                    className="rounded-full !border-slate-950 !bg-slate-950 px-6 py-3 text-sm font-semibold !text-white shadow-sm transition hover:!bg-black dark:!border-white/10 dark:!bg-slate-950 dark:!text-white"
+                    className="category-filter-panel__apply"
                     onClick={() => setIsAdvancedFiltersOpen(true)}
                   >
                     Filtra te avancuar
@@ -10290,6 +10378,7 @@ function Home() {
                       post={post}
                       activeMeta={activeMeta}
                       onOpen={setSelectedPost}
+                      onReport={handleReportPost}
                     />
                   ))}
                 </div>
@@ -10758,16 +10847,7 @@ function Home() {
                         ))}
                         <button
                           type="button"
-                          onClick={() => {
-                            fetch('/api/reports', {
-                              method: 'POST',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                postId: selectedPost._id,
-                                reason: 'Raportim nga useri',
-                              }),
-                            })
-                          }}
+                          onClick={() => handleReportPost(selectedPost._id)}
                           className="candidate-detail-report inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-slate-400 transition duration-200 hover:scale-[1.02] hover:text-slate-600"
                         >
                           <Flag size={18} strokeWidth={2} />
@@ -10779,18 +10859,18 @@ function Home() {
                 </div>
               ) : isAnnouncementPost ? (
                 <div className="mt-4">
-                  <div className="rounded-[3rem] border border-slate-200/80 bg-white p-10 shadow-[0_30px_80px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[#030712] dark:shadow-[0_40px_120px_rgba(2,6,23,0.45)]">
+                  <div className="rounded-[2.5rem] border border-slate-200/80 bg-white p-10 shadow-[0_30px_80px_rgba(15,23,42,0.08)]">
                     <div className="flex flex-wrap items-start justify-between gap-5">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="inline-flex items-center rounded-full border border-indigo-200 bg-transparent px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:border-indigo-400/30 dark:text-indigo-400">
+                          <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-slate-600">
                             {announcementSector?.label || 'Biznes'}
                           </span>
-                          <span className="inline-flex items-center rounded-full border border-indigo-200 bg-transparent px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:border-indigo-400/30 dark:text-indigo-400">
+                          <span className="inline-flex items-center rounded-full border border-slate-200 bg-white/70 px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-slate-600">
                             {announcementProfile?.status || 'Active'}
                           </span>
                         </div>
-                        <h2 className="mt-5 text-3xl font-black tracking-tighter text-slate-950 dark:text-white">
+                        <h2 className="mt-5 text-3xl font-black tracking-tighter text-slate-950">
                           {selectedPost.title}
                         </h2>
                         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-indigo-600">
@@ -10808,25 +10888,25 @@ function Home() {
                             Shiko në hartë
                           </a>
                         </div>
-                        <p className="mt-4 text-base font-semibold text-slate-700 dark:text-slate-300">
+                        <p className="mt-4 text-base font-semibold text-slate-700">
                           {announcementProfile?.employer || 'Biznes lokal'}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(320px,0.3fr)]">
+                    <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(320px,0.3fr)]">
                       <div className="space-y-8">
                         <section>
-                          <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+                          <h3 className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
                             Rreth Punës
                           </h3>
-                          <p className="mt-4 max-w-4xl text-[1.03rem] leading-relaxed text-slate-700 dark:text-slate-300">
+                          <p className="mt-4 max-w-4xl text-[1.03rem] leading-relaxed text-slate-700">
                             {announcementProfile?.about || selectedPost.content}
                           </p>
                         </section>
 
                         <section>
-                          <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+                          <h3 className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
                             Kërkesat
                           </h3>
                           <div className="mt-5 space-y-4">
@@ -10834,8 +10914,8 @@ function Home() {
                               ? announcementProfile.requirements
                               : ['Përvojë sipas pozitës', 'Komunikim i mirë', 'Gatishmëri për punë']
                             ).map((item) => (
-                              <div key={item} className="flex items-start gap-3.5 text-[0.98rem] text-slate-700 dark:text-slate-300">
-                                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
+                              <div key={item} className="flex items-start gap-3.5 text-[0.98rem] text-slate-700">
+                                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                                   <Check className="h-4 w-4" strokeWidth={2.4} />
                                 </span>
                                 <span className="leading-relaxed">{item}</span>
@@ -10845,11 +10925,11 @@ function Home() {
                         </section>
                       </div>
 
-                      <aside className="rounded-3xl bg-slate-50 p-10 dark:bg-white/5">
-                        <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+                      <aside className="rounded-3xl bg-slate-50/50 p-10">
+                        <h3 className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
                           Info të Shpejta
                         </h3>
-                        <div className="mt-6 space-y-4">
+                        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
                           {[
                             {
                               key: 'age',
@@ -10886,30 +10966,26 @@ function Home() {
                           ].map(({ key, label, value, icon: Icon }) => (
                             <div
                               key={key}
-                              className="flex items-start gap-3.5"
+                              className={`rounded-2xl bg-white px-4 py-4 ${key === 'schedule' ? 'sm:col-span-2' : ''}`}
                             >
-                              <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-                                <Icon className="h-4 w-4" strokeWidth={1.9} />
+                              <div className="inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                                <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
+                                {label}
                               </div>
-                              <div className="min-w-0">
-                                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-500">
-                                  {label}
-                                </p>
-                                <p className="mt-1.5 text-[1rem] font-semibold text-slate-900 dark:text-white">{value}</p>
-                              </div>
+                              <p className="mt-2 text-[1rem] font-semibold text-slate-900">{value}</p>
                             </div>
                           ))}
                         </div>
 
                         <div className="mt-8">
-                          <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+                          <h3 className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
                             Kontakti
                           </h3>
                           <div className="mt-4 space-y-3">
                             {phoneLink ? (
                               <a
                                 href={`tel:${phoneLink}`}
-                                className="inline-flex min-h-[3.6rem] w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-black dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+                                className="inline-flex min-h-[3.6rem] w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-black"
                               >
                                 <Phone className="h-4.5 w-4.5" strokeWidth={2.1} />
                                 Telefono Tani
@@ -10926,13 +11002,15 @@ function Home() {
                                 WhatsApp
                               </a>
                             ) : null}
-                            {phoneLink ? <p className="pt-1 text-sm font-medium text-slate-700 dark:text-slate-300">{phoneLink}</p> : null}
+                            {phoneLink ? (
+                              <p className="pt-1 text-sm font-medium text-slate-700">{phoneLink}</p>
+                            ) : null}
                           </div>
                         </div>
 
                         {announcementSocialIcons.length || announcementLinkedIn ? (
                           <div className="mt-8">
-                            <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+                            <h3 className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">
                               Rrjete Sociale
                             </h3>
                             <div className="mt-4 flex flex-wrap gap-3">
@@ -10942,7 +11020,7 @@ function Home() {
                                   href={link.href}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:text-slate-900"
                                   aria-label={link.label}
                                   title={link.label}
                                 >
@@ -10975,7 +11053,7 @@ function Home() {
                         alt={selectedPost.title}
                         className="absolute inset-0 h-full w-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.06)_0%,rgba(255,255,255,0.16)_22%,rgba(255,255,255,0.82)_100%)] dark:bg-[linear-gradient(180deg,rgba(2,6,23,0.24)_0%,rgba(2,6,23,0.56)_36%,rgba(2,6,23,0.96)_100%)]" />
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.04)_0%,rgba(255,255,255,0.18)_24%,rgba(255,255,255,0.84)_100%)] dark:bg-[linear-gradient(180deg,rgba(2,6,23,0.08)_0%,rgba(2,6,23,0.34)_40%,rgba(2,6,23,0.92)_100%)]" />
                       <div className="absolute inset-x-0 bottom-0 p-10 pt-24">
                         <div className="max-w-4xl">
                           <div className="mt-2 flex min-h-[88px] items-center gap-3 pl-[8.5rem]">
@@ -10987,15 +11065,15 @@ function Home() {
                               {eventProfile?.entry || 'Falas'}
                             </span>
                           </div>
-                          <h2 className="mt-8 max-w-3xl text-4xl font-black leading-tight tracking-tighter text-slate-950 dark:text-white [text-shadow:0_10px_30px_rgba(2,6,23,0.18)] dark:[text-shadow:0_14px_34px_rgba(2,6,23,0.55)] sm:text-[2.9rem] sm:leading-[1.02]">
+                          <h2 className="mt-8 max-w-3xl text-4xl font-black leading-tight tracking-tighter text-slate-950 dark:text-white sm:text-[2.9rem] sm:leading-[1.02]">
                             {selectedPost.title}
                           </h2>
-                          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-slate-700 dark:text-white">
-                            <span className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/70 px-4 py-2 text-slate-900 backdrop-blur-md dark:border-white/15 dark:bg-black/35 dark:text-white">
+                          <div className="mt-5 flex flex-wrap items-center gap-4 text-sm text-slate-700 dark:text-white/78">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/55 px-4 py-2 backdrop-blur-md dark:border-white/10 dark:bg-black/20">
                               <Clock3 className="h-4 w-4" strokeWidth={1.7} />
                               {eventProfile?.time || '19:00'}
                             </span>
-                            <span className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/70 px-4 py-2 text-slate-900 backdrop-blur-md dark:border-white/15 dark:bg-black/35 dark:text-white">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/55 px-4 py-2 backdrop-blur-md dark:border-white/10 dark:bg-black/20">
                               <MapPin className="h-4 w-4" strokeWidth={1.7} />
                               {eventProfile?.location || effectivePost.location || 'Gjilan'}
                             </span>
@@ -11184,7 +11262,7 @@ function Home() {
                           <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.34em] text-slate-600">
                             {String(selectedPost.category || 'Blej').toUpperCase()}
                           </span>
-                          <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-slate-900 dark:!text-white">
+                          <h2 className="mt-4 font-display text-3xl font-bold leading-tight text-slate-900">
                             {selectedPost.title}
                           </h2>
                           <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-slate-500">
@@ -11738,7 +11816,7 @@ function Home() {
           />
         </section>
 
-        <section id="features" className="trust-features-section relative mt-24 overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white px-8 py-10 shadow-sm dark:border-white/10 dark:bg-[#020617] dark:shadow-none lg:px-10">
+        <section id="features" className="trust-features-section relative mt-24 overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.86),rgba(248,250,252,0.94))] px-6 py-8 shadow-[0_28px_80px_rgba(15,23,42,0.08)] sm:px-8 lg:px-10">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.04)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_86%)]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.12),transparent_60%)]" />
 
@@ -11751,10 +11829,10 @@ function Home() {
                 Si hyn ne rrjetin premium te qytetit
               </h2>
             </div>
-            <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:shadow-none">
+            <div className="inline-flex items-center gap-3 rounded-full border border-emerald-200 bg-emerald-50/90 px-4 py-2 text-sm font-medium text-emerald-900 shadow-[0_10px_30px_rgba(16,185,129,0.10)]">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inset-0 rounded-full bg-indigo-400/20" />
-                <span className="relative rounded-full bg-indigo-600 p-[5px]" />
+                <span className="absolute inset-0 rounded-full bg-emerald-400/40" />
+                <span className="relative rounded-full bg-emerald-500 p-[5px]" />
               </span>
               Verifikim, reputacion dhe qartesi ne kohe reale
             </div>
@@ -11765,10 +11843,10 @@ function Home() {
               const Icon = getFeatureStepIcon(step.icon)
 
               return (
-                  <div
-                    key={step.index}
-                    className="trust-feature-card group relative overflow-hidden rounded-[2.5rem] border border-slate-100 bg-slate-50 p-10 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
-                  >
+                <div
+                  key={step.index}
+                  className="trust-feature-card group relative overflow-hidden rounded-[2rem] border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-7 shadow-[0_20px_50px_rgba(15,23,42,0.08)]"
+                >
                   <div className="pointer-events-none absolute -right-3 top-0 text-[6.5rem] font-black leading-none tracking-[-0.06em] text-slate-900/[0.06]">
                     {step.index}
                   </div>
@@ -11794,101 +11872,98 @@ function Home() {
           </div>
         </section>
 
-        <section className="verified-users-section relative mt-20 h-auto overflow-hidden rounded-[2.5rem] border border-slate-200 bg-slate-50 p-8 dark:border-white/10 dark:bg-[#020617] sm:p-10">
+        <section className="verified-users-section relative mt-20 overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(248,250,252,0.92))] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.06)] sm:px-8 sm:py-8">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.035)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_84%)]" />
 
-          <div className="relative flex h-auto flex-col gap-8">
-            <div className="verified-users-main rounded-[2.5rem] border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-[#020617] sm:p-10">
-              <p className="text-xs font-medium uppercase tracking-[0.32em] text-slate-600 dark:text-slate-400">
+          <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="verified-users-main rounded-3xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-7 shadow-sm sm:p-8">
+              <p className="text-xs font-medium uppercase tracking-[0.32em] text-slate-600">
                 Verified Users
               </p>
-              <h3 className="mt-4 font-display text-4xl font-black tracking-tighter text-ink-900 dark:text-white sm:leading-[1.02]">
+              <h3 className="mt-4 font-display text-4xl font-bold tracking-tight text-ink-900 sm:text-[3.2rem] sm:leading-[1.02]">
                 Besimi fillon me profile reale
               </h3>
-              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-[1.05rem]">
+              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-[1.05rem]">
                 GjilanHub eshte menduar si nje hub urban ku postimet nuk duken te
                 shkeputura nga njerezit. Kur nje perdorues verifikohet, komunikimi
                 behet me i qarte, bashkepunimi me i lehte dhe vendimmarrja me e
                 sigurt.
               </p>
-            </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              {[
-                [
-                  Shield,
-                  'Identiteti i konfirmuar',
-                  'Shenjat e verifikimit dallojne qarte qytetaret dhe bizneset reale.',
-                ],
-                [
-                  VolumeX,
-                  'Pa zhurme',
-                  'Postimet me besueshmeri te larte marrin me shume vemendje dhe shume me pak dyshim.',
-                ],
-                [
-                  MousePointerClick,
-                  'Kontakt me qellim',
-                  'Numrat, linket dhe profili hapen vetem kur perdoruesi vendos te veproje.',
-                ],
-              ].map(([Icon, title, detail]) => (
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {[
+                  [
+                    Shield,
+                    'Identiteti i konfirmuar',
+                    'Shenjat e verifikimit dallojne qytetaret dhe bizneset reale.',
+                  ],
+                  [
+                    VolumeX,
+                    'Pa zhurme',
+                    'Postimet me besueshmeri te larte marrin me shume vemendje dhe me pak dyshim.',
+                  ],
+                  [
+                    MousePointerClick,
+                    'Kontakt me qellim',
+                    'Numrat, linket dhe profili hapen kur perdoruesi vendos te veproje.',
+                  ],
+                ].map(([Icon, title, detail]) => (
                   <div
                     key={title}
-                    className="verified-users-mini h-auto rounded-[2.5rem] border border-slate-200 bg-white p-8 dark:border-white/10 dark:bg-white/[0.03]"
+                    className="verified-users-mini rounded-3xl border border-slate-200 bg-white/90 p-5 shadow-sm"
                   >
-                  <div className="verified-users-mini__icon relative inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-indigo-600 dark:border-white/10 dark:bg-white/[0.06]">
-                    <span className="pointer-events-none absolute inset-0 rounded-2xl bg-indigo-500/10 blur-xl" />
-                    <Icon className="relative h-5 w-5" strokeWidth={2.1} />
+                    <div className="verified-users-mini__icon inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-indigo-600">
+                      <Icon className="h-5 w-5" strokeWidth={2.1} />
+                    </div>
+                    <p className="mt-4 font-display text-[1.35rem] font-bold tracking-tight text-ink-900">
+                      {title}
+                    </p>
+                    <p className="mt-3 text-sm leading-7 text-slate-600">{detail}</p>
                   </div>
-                  <p className="mt-5 font-display text-[1.2rem] font-bold tracking-tight text-ink-900 dark:text-white">
-                    {title}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{detail}</p>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            <div className="verified-users-signals relative h-auto overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-slate-900 via-[#050b1c] to-black p-8 dark:from-slate-900 dark:via-[#050b1c] dark:to-black sm:p-10">
-              <div className="relative flex h-auto flex-col">
-                <div className="flex items-center justify-center gap-4">
-                  <span className="h-px flex-1 bg-white/10" />
-                  <p className="text-center text-xs uppercase tracking-[0.32em] text-white/55">
-                    Trust Signals
-                  </p>
-                  <span className="h-px flex-1 bg-white/10" />
-                </div>
+            <div className="verified-users-signals relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(180deg,#171f35_0%,#0f172a_100%)] p-7 text-white shadow-sm sm:p-8">
+              <div className="pointer-events-none absolute -right-16 top-0 h-44 w-44 rounded-full bg-indigo-500/20 blur-3xl" />
+              <div className="pointer-events-none absolute -left-10 bottom-10 h-32 w-32 rounded-full bg-cyan-400/10 blur-3xl" />
 
-                <div className="mt-5 grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <div className="relative">
+                <p className="text-xs uppercase tracking-[0.32em] text-white/60">
+                  Trust Signals
+                </p>
+
+                <div className="mt-7 space-y-5">
                   {[
                     [
                       Check,
-                      'text-emerald-400',
+                      'text-cyan-300',
                       'Verified badge',
-                      'Tregon se profili ka kaluar nje hap baze verifikimi te kontrolluar.',
+                      'Tregon se profili ka kaluar nje hap baze verifikimi.',
                     ],
                     [
                       Check,
-                      'text-emerald-400',
+                      'text-emerald-300',
                       'Raportim i sigurt',
-                      'Komuniteti mund te sinjalizoje postimet problematike pa friction dhe pa presion.',
+                      'Komuniteti mund te sinjalizoje postimet problematike pa friction.',
                     ],
                     [
                       Star,
-                      'text-emerald-400',
+                      'text-cyan-300',
                       'Reputacion lokal',
-                      'Veprimet e mira ndertojne nje emer qe shihet qarte ne kohe.',
+                      'Veprimet e mira ndertojne nje emer qe shihet ne kohe.',
                     ],
                   ].map(([Icon, iconColor, title, detail]) => (
                     <div
                       key={title}
-                      className="rounded-[2rem] border border-white/10 bg-white/[0.05] p-6"
+                      className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 shadow-sm"
                     >
                       <div className="flex items-start gap-4">
-                        <div className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] ${iconColor}`}>
-                          <span className="pointer-events-none absolute inset-0 rounded-2xl bg-current opacity-10 blur-xl" />
-                          <Icon className="relative h-5 w-5" strokeWidth={2.1} />
+                        <div className={`mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] ${iconColor}`}>
+                          <Icon className="h-5 w-5" strokeWidth={2.2} />
                         </div>
-                        <div className="min-w-0">
-                          <p className="text-base font-semibold tracking-tight text-white">
+                        <div>
+                          <p className="text-lg font-semibold tracking-tight text-white">
                             {title}
                           </p>
                           <p className="mt-2 text-sm leading-7 text-white/72">{detail}</p>
@@ -11904,7 +11979,7 @@ function Home() {
 
         <section
           id="human"
-          className="help-map-section relative mt-16 overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white px-6 py-6 shadow-sm dark:border-white/10 dark:bg-[#020617] dark:shadow-none sm:px-7 sm:py-7"
+          className="help-map-section relative mt-16 overflow-hidden rounded-[2.5rem] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(248,250,252,0.92))] px-6 py-6 shadow-[0_24px_70px_rgba(15,23,42,0.06)] sm:px-7 sm:py-7"
         >
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.035)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_84%)]" />
 
@@ -12000,7 +12075,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="hero-feed-shell overflow-hidden rounded-[2.5rem] border border-slate-100 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-[#020617] dark:shadow-none">
+          <div className="hero-feed-shell overflow-hidden rounded-[2rem] border border-slate-200 bg-white/88 p-5 shadow-[0_22px_50px_rgba(15,23,42,0.08)]">
             <div className="rounded-[1.75rem] bg-[radial-gradient(circle_at_top_right,_rgba(251,191,36,0.22),_transparent_38%)]">
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -12080,7 +12155,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="partnership-section mt-20 rounded-[2.5rem] border border-slate-100 bg-white p-10 shadow-sm dark:border-white/10 dark:bg-[#020617] dark:shadow-none">
+        <section className="partnership-section mt-20 rounded-3xl border border-slate-200 bg-white p-7 shadow-xl">
           <p className="text-[0.68rem] uppercase tracking-[0.34em] text-slate-500">
             Partneritetete
           </p>
@@ -12092,7 +12167,7 @@ function Home() {
             dukshme ne menyre serioze, pa e prishur eksperiencen e platformes.
           </p>
 
-          <div className="partnership-slot relative mt-6 overflow-hidden rounded-[2.5rem] border border-slate-100 bg-slate-50 p-10 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none">
+          <div className="partnership-slot relative mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-[radial-gradient(circle_at_top_right,_rgba(99,102,241,0.12),_transparent_24%),radial-gradient(circle_at_bottom_left,_rgba(56,189,248,0.10),_transparent_22%),linear-gradient(180deg,#f8fafc_0%,#f1f5f9_100%)] p-8 shadow-sm">
             <div className="pointer-events-none absolute right-8 top-6 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate-500 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_16px_rgba(52,211,153,0.7)]" />
               Limited Slots
@@ -12106,7 +12181,7 @@ function Home() {
                 href="/advertise"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex items-center rounded-full border border-white/10 bg-slate-800 px-7 py-3 text-sm font-semibold text-white shadow-sm transition hover:scale-[1.02] hover:bg-slate-700 dark:border-white/10 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
+                className="mt-6 inline-flex items-center rounded-full bg-gradient-to-r from-slate-800 to-slate-950 px-7 py-3 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(15,23,42,0.18)] transition hover:brightness-110"
               >
                 Reklamo këtu!
               </a>
@@ -12124,7 +12199,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="emergency-grid-section mt-20 h-auto rounded-[2rem] border border-slate-200 bg-slate-50 p-6 text-slate-950 dark:border-white/10 dark:bg-[#020617] dark:text-white">
+        <section className="mt-20 rounded-[2rem] border border-ink-800/10 bg-ink-900 p-6 text-white shadow-card">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {quickEmergencyContacts.map((contact) => {
               const Icon = getEmergencyIcon(contact.icon)
@@ -12134,26 +12209,29 @@ function Home() {
                 <a
                   key={`${contact.label}-${contact.number}`}
                   href={`tel:${contact.number}`}
-                  className={`emergency-grid-card group relative h-auto overflow-hidden rounded-3xl border border-slate-100 bg-white p-5 text-slate-950 shadow-sm outline-none transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:outline-none focus-visible:ring-0 active:outline-none dark:border-white/10 dark:bg-slate-900/40 dark:text-white dark:shadow-none ${tone.glow}`}
+                  className={`group relative overflow-hidden rounded-2xl border bg-slate-900 p-5 outline-none transition duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:outline-none focus-visible:ring-0 active:outline-none ${tone.border} ${tone.glow}`}
                 >
-                  <div className={`pointer-events-none absolute left-5 top-1/2 h-14 w-14 -translate-y-1/2 rounded-full blur-2xl ${tone.orb}`} />
-                  <div className="relative flex items-center gap-4">
-                    <div className={`relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/[0.03] ${tone.icon}`}>
-                      <span className="pointer-events-none absolute inset-0 rounded-full bg-current opacity-10 blur-xl" />
-                      <Icon className="h-6 w-6" strokeWidth={2.1} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-slate-600 dark:text-slate-400">
+                  <div className={`pointer-events-none absolute -right-8 top-10 h-28 w-28 rounded-full blur-3xl ${tone.orb}`} />
+                  <div className="relative flex h-full flex-col">
+                    <div className="flex items-start justify-between gap-4">
+                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/68">
                         {contact.label}
                       </p>
-                      <p className="mt-2 font-display text-3xl font-black leading-none tracking-tight text-slate-950 dark:text-white">
+                      <div className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] ${tone.icon}`}>
+                        <Icon className="h-5 w-5" strokeWidth={2.1} />
+                      </div>
+                    </div>
+                    <div className="relative mt-4">
+                      <div className={`absolute inset-y-0 left-0 w-28 blur-2xl ${tone.orb}`} />
+                      <p className="relative font-display text-[2.35rem] font-bold leading-none tracking-tight text-white">
                         {contact.displayNumber || contact.number}
                       </p>
                     </div>
-
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white transition group-hover:bg-black dark:bg-white dark:text-slate-950 dark:group-hover:bg-slate-100">
-                      <Phone className="h-4.5 w-4.5" strokeWidth={2.1} />
+                    <p className="mt-4 text-sm leading-6 text-white/74">
+                      {contact.detail}
+                    </p>
+                    <span className={`mt-5 inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] transition group-hover:bg-white/[0.09] ${tone.action}`}>
+                      Kliko per thirrje
                     </span>
                   </div>
                 </a>
@@ -12162,13 +12240,13 @@ function Home() {
           </div>
         </section>
 
-        <footer className="site-footer mt-20 rounded-[2.5rem] border border-slate-100 bg-white px-8 py-12 text-sm text-slate-600 shadow-sm dark:border-white/10 dark:bg-[#020617] dark:text-slate-300 dark:shadow-none sm:px-10">
+        <footer className="site-footer mt-20 rounded-[2rem] bg-slate-50 px-6 py-12 text-sm text-slate-600 sm:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
             <div>
-              <p className="font-display text-[1.7rem] font-black tracking-tight text-slate-950 dark:text-white">
+              <p className="font-display text-[1.7rem] font-bold tracking-tight text-ink-900">
                 GjilanHub
               </p>
-              <p className="mt-4 max-w-sm font-light leading-8 text-slate-500 dark:text-slate-400">
+              <p className="mt-4 max-w-sm font-light leading-8 text-slate-500">
                 Platforma premium e qytetit per postime lokale, evente, besim dhe
                 levizje reale.
               </p>
@@ -12182,7 +12260,7 @@ function Home() {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-indigo-200 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition hover:border-indigo-200 hover:text-indigo-600"
                   >
                     <Icon className="h-4.5 w-4.5" strokeWidth={2} />
                   </a>
@@ -12191,7 +12269,7 @@ function Home() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-950 dark:text-white">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-ink-900">
                 Shtyllat e platformes
               </p>
               <div className="mt-4 space-y-3">
@@ -12203,7 +12281,7 @@ function Home() {
                   <a
                     key={label}
                     href={href}
-                    className="block leading-7 text-slate-600 transition hover:text-indigo-600 dark:text-slate-400"
+                    className="block leading-7 text-slate-600 transition hover:text-indigo-600"
                   >
                     {label}
                   </a>
@@ -12212,25 +12290,25 @@ function Home() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-950 dark:text-white">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-ink-900">
                 Kontakt
               </p>
               <div className="mt-4 space-y-4">
                 <a
                   href="mailto:gjilanihub@gmail.com"
-                  className="flex items-center gap-3 leading-7 text-slate-600 transition hover:text-indigo-600 dark:text-slate-400"
+                  className="flex items-center gap-3 leading-7 text-slate-600 transition hover:text-indigo-600"
                 >
                   <Mail className="h-4.5 w-4.5 text-slate-400" strokeWidth={2} />
                   <span>gjilanihub@gmail.com</span>
                 </a>
                 <a
                   href="tel:+38344123456"
-                  className="flex items-center gap-3 leading-7 text-slate-600 transition hover:text-indigo-600 dark:text-slate-400"
+                  className="flex items-center gap-3 leading-7 text-slate-600 transition hover:text-indigo-600"
                 >
                   <Phone className="h-4.5 w-4.5 text-slate-400" strokeWidth={2} />
                   <span>+383 44 123 456</span>
                 </a>
-                <div className="flex items-center gap-3 leading-7 text-slate-600 dark:text-slate-400">
+                <div className="flex items-center gap-3 leading-7 text-slate-600">
                   <MapPin className="h-4.5 w-4.5 text-slate-400" strokeWidth={2} />
                   <span>Gjilan, Kosove</span>
                 </div>
@@ -12239,7 +12317,7 @@ function Home() {
           </div>
 
           <div className="mt-10 border-t border-slate-100 pt-5">
-            <div className="flex flex-col gap-3 text-[0.92rem] text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 text-[0.92rem] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
               <p>© 2026 GjilanHub. Te gjitha te drejtat e rezervuara.</p>
               <a href="#" className="transition hover:text-indigo-600">
                 Privacy Policy

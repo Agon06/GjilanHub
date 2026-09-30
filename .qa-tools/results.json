@@ -1,0 +1,447 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "finalPath": "/",
+      "textLength": 6074,
+      "errors": []
+    },
+    {
+      "route": "/login",
+      "finalPath": "/login",
+      "textLength": 50,
+      "errors": []
+    },
+    {
+      "route": "/signup",
+      "finalPath": "/signup",
+      "textLength": 122,
+      "errors": []
+    },
+    {
+      "route": "/verify-email",
+      "finalPath": "/verify-email",
+      "textLength": 116,
+      "errors": []
+    },
+    {
+      "route": "/advertise",
+      "finalPath": "/advertise",
+      "textLength": 1049,
+      "errors": []
+    },
+    {
+      "route": "/user",
+      "finalPath": "/login",
+      "textLength": 50,
+      "errors": []
+    },
+    {
+      "route": "/admin",
+      "finalPath": "/login",
+      "textLength": 50,
+      "errors": []
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "buttons": [
+    "GHGjilanHubZemra digjitale e qytetit",
+    "Blej",
+    "Shes",
+    "Kerkoj",
+    "Shpallje",
+    "Evente",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Spitali RajonalKliko per fokus ne harteNe harte",
+    "Stacioni i AutobuseveKliko per fokus ne harteLive",
+    "PoliciaKliko per fokus ne harteLive",
+    "Komuna e GjilanitKliko per fokus ne harteLive",
+    "Qendra e GjilanitKliko per fokus ne harteLive",
+    "Ndihme per mjekimKategori Humanitare3 min",
+    "Shitet laptopKategori Ble/Shit3 min",
+    "Dhurim rrobashKategori Ble/Shit3 min"
+  ],
+  "links": [
+    {
+      "text": "Kycu",
+      "href": "/login"
+    },
+    {
+      "text": "Krijo Postim",
+      "href": "/signup"
+    },
+    {
+      "text": "Sadiku: Nënshkruhet kontrata për rifillimin e punimeve në hyrje-daljen e qytetit në drejtim të Prishtinës18/09/2026→",
+      "href": "https://gjilan.rks-gov.net/news/sadiku-nenshkruhet-kontrata-per-rifillimin-e-punimeve-ne-hyrje-daljen-e-qytetit-ne-drejtim-te-prishtines/"
+    },
+    {
+      "text": "Me nderim për dëshmorët, 27 vjet nga rivarrimi në Kodrën e Dëshmorëve17/09/2026→",
+      "href": "https://gjilan.rks-gov.net/news/me-nderim-per-deshmoret-27-vjet-nga-rivarrimi-ne-kodren-e-deshmoreve/"
+    },
+    {
+      "text": "NJOFTIM PËR AFRIMIN E AFATIT TË KËSTIT TË DYTË TË TATIMIT NË PRONË15/09/2026→",
+      "href": "https://gjilan.rks-gov.net/news/njoftim-per-afrimin-e-afatit-te-kestit-te-dyte-te-tatimit-ne-prone/"
+    },
+    {
+      "text": "Dëgjimi Buxhetor me Gratë për projekt-buxhetin mbahet më 21 shtator 202614/09/2026→",
+      "href": "https://gjilan.rks-gov.net/news/degjimi-buxhetor-me-grate-per-projekt-buxhetin-mbahet-me-21-shtator-2026/"
+    },
+    {
+      "text": "Ftohen në takim përfaqësuesit e të gjitha barnatoreve që operojnë në territorin e Gjilanit për përcaktimin dhe organizimin e kujdestarisë gjatë orëve të natës dhe ditëve të fundjavës14/09/2026→",
+      "href": "https://gjilan.rks-gov.net/news/ftohen-ne-takim-perfaqesuesit-e-te-gjitha-barnatoreve-qe-operojne-ne-territorin-e-gjilanit-per-percaktimin-dhe-organizimin-e-kujdestarise-gjate-oreve-te-nates-dhe-diteve-te-fundjaves/"
+    },
+    {
+      "text": "Hape ne Maps",
+      "href": "https://www.google.com/maps/search/?api=1&query=Spitali%20Rajonal%20Gjilan%2C%20Kosovo"
+    },
+    {
+      "text": "Krijo Postim",
+      "href": "/user?tab=new"
+    },
+    {
+      "text": "Posto",
+      "href": "/user?tab=new"
+    },
+    {
+      "text": "Postimet e mija",
+      "href": "/user?tab=posts"
+    },
+    {
+      "text": "Reklamo këtu!",
+      "href": "/advertise"
+    },
+    {
+      "text": "Emergjenca 112112Qendra unike e emergjencave ne KosoveKliko per thirrje",
+      "href": "tel:112"
+    },
+    {
+      "text": "Policia e Gjilanit0280 330 061Stacioni policor ne GjilanKliko per thirrje",
+      "href": "tel:0280330061"
+    },
+    {
+      "text": "Policia192Linja pa pagese 24/7Kliko per thirrje",
+      "href": "tel:192"
+    },
+    {
+      "text": "Zjarrfikesit193Sherbimi i zjarrfikjes dhe shpetimitKliko per thirrje",
+      "href": "tel:193"
+    },
+    {
+      "text": "Ambulanca194Ndihma e shpejte mjekesoreKliko per thirrje",
+      "href": "tel:194"
+    },
+    {
+      "text": "KESCO0800 79100Raste emergjente me energjine elektrikeKliko per thirrje",
+      "href": "tel:080079100"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "",
+      "href": "#"
+    },
+    {
+      "text": "Marketplace lokal dhe shpallje te pastra",
+      "href": "#"
+    },
+    {
+      "text": "Evente, humanitare dhe sinjale qytetare",
+      "href": "#"
+    },
+    {
+      "text": "Verifikim, reputacion dhe discovery lokal",
+      "href": "#"
+    },
+    {
+      "text": "gjilanihub@gmail.com",
+      "href": "mailto:gjilanihub@gmail.com"
+    },
+    {
+      "text": "+383 44 123 456",
+      "href": "tel:+38344123456"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "#"
+    }
+  ],
+  "api": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "source": null,
+      "detail": "disconnected"
+    },
+    {
+      "method": "GET",
+      "path": "/api/content",
+      "status": 200,
+      "source": null,
+      "detail": "aboutText, sponsorAds, customNews"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/verify-email",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/resend-verification",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/notifications/000000000000000000000000/read",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/profile",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/alerts",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/auth/alerts",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ads",
+      "status": 200,
+      "source": null,
+      "detail": "items: 9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/summary",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/admin/users/000000000000000000000000",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/audit-log",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ads/rotation",
+      "status": 200,
+      "source": null,
+      "detail": "items, sequenceIds, totalSlots, dailyTargets"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ads",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/ads/000000000000000000000000",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/ads/000000000000000000000000",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/content",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/posts",
+      "status": 200,
+      "source": null,
+      "detail": "items: 0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/posts",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/posts/000000000000000000000000",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/posts/000000000000000000000000",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reports",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/reports/000000000000000000000000",
+      "status": 503,
+      "source": null,
+      "detail": "database_unavailable"
+    },
+    {
+      "method": "GET",
+      "path": "/api/categories",
+      "status": 200,
+      "source": null,
+      "detail": "items: 4"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weather",
+      "status": 200,
+      "source": null,
+      "detail": "city, temperature, weatherCode, windSpeed, humidity, time, timezone, hourlyPreview, daily"
+    },
+    {
+      "method": "GET",
+      "path": "/api/news",
+      "status": 200,
+      "source": null,
+      "detail": "items: 5"
+    }
+  ],
+  "errors": []
+}
